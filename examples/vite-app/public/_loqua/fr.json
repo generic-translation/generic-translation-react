@@ -1,0 +1,15 @@
+{
+  "248a57620e9a45678b91ffd583dfd91a": "Publiez votre app dans <0>toutes</0> les langues",
+  "a2267824de0545ac9ee8a151797a15a3": "Bon retour, <0>{user}</0> ! Lisez la <1>documentation</1> pour commencer.",
+  "ddb04a5400d75a41ce18a78a28fc3dd1": "Vous avez {n, plural, =0 {aucun nouveau message} one {<0>un nouveau message</0>} other {<1>{v0, number}</1> nouveaux messages}}.",
+  "d9169b339e6542f691cefe477b8aa6b3": "{branch, select, pro {Vous avez l''offre <0>Pro</0>.} other {Vous avez l''offre gratuite. <1>Passez à la version supérieure</1> pour {v0, number, ::currency/USD} par mois.}}",
+  "78cfe5286db7598f405df3f1e17b0dd5": "Dernier déploiement le {date, date, medium}.",
+  "9b25e980d1d20debeaca0816d707d06b": "Langue",
+  "dcadd93bdc2f52e1cb478bb945a27655": "Ajouter un message",
+  "03dffd63baf682609ebd94090ccbdc19": "Retirer un message",
+  "02b6ed3fe4669657f0e34e4091871202": "Changer d''offre",
+  "265e3a0eef7dd0f5a703a4261cdd0594": "{count, plural, one {# article} other {# articles}} dans votre panier",
+  "56c8fc2d3f8b0c0b17baa328700b1cbc": "Accueil",
+  "74a8731c3e0af32e20791f9c2db3bc1a": "Tarifs",
+  "74fc56eb4fafbea802c48a5bff7dc668": "Affiché en {language}"
+}

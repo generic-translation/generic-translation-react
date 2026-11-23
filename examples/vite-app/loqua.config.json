@@ -1,0 +1,9 @@
+{
+  "projectId": "prj_YOUR_PROJECT_ID",
+  "defaultLocale": "en",
+  "locales": ["es", "fr", "ja"],
+  "src": ["src/**/*.{ts,tsx}"],
+  "dictionary": "dictionary.json",
+  "output": "public/_loqua/[locale].json",
+  "publish": false
+}

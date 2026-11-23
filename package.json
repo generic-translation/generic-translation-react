@@ -1,0 +1,68 @@
+{
+  "name": "@loqua/react",
+  "version": "0.1.0",
+  "description": "React and Next.js bindings for Loqua: translate JSX with <T>, ICU messages with useLoqua(), dictionaries, and locale-aware formatting.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": ["./dist/next.js", "./dist/next.cjs"],
+  "engines": { "node": ">=20" },
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": { "types": "./dist/index.d.ts", "default": "./dist/index.js" },
+      "require": { "types": "./dist/index.d.cts", "default": "./dist/index.cjs" }
+    },
+    "./server": {
+      "import": { "types": "./dist/server.d.ts", "default": "./dist/server.js" },
+      "require": { "types": "./dist/server.d.cts", "default": "./dist/server.cjs" }
+    },
+    "./next": {
+      "import": { "types": "./dist/next.d.ts", "default": "./dist/next.js" },
+      "require": { "types": "./dist/next.d.cts", "default": "./dist/next.cjs" }
+    },
+    "./next/config": {
+      "import": { "types": "./dist/next-config.d.ts", "default": "./dist/next-config.js" },
+      "require": { "types": "./dist/next-config.d.cts", "default": "./dist/next-config.cjs" }
+    },
+    "./next/middleware": {
+      "import": { "types": "./dist/next-middleware.d.ts", "default": "./dist/next-middleware.js" },
+      "require": { "types": "./dist/next-middleware.d.cts", "default": "./dist/next-middleware.cjs" }
+    },
+    "./package.json": "./package.json"
+  },
+  "files": ["dist", "README.md", "LICENSE"],
+  "scripts": {
+    "build": "rm -rf dist && tsup",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "example:build": "cd examples/vite-app && pnpm install && pnpm build"
+  },
+  "dependencies": {
+    "@loqua/core": "link:../core"
+  },
+  "peerDependencies": {
+    "next": ">=14",
+    "react": ">=18",
+    "react-dom": ">=18"
+  },
+  "peerDependenciesMeta": {
+    "next": { "optional": true },
+    "react-dom": { "optional": true }
+  },
+  "devDependencies": {
+    "@testing-library/react": "^16.1.0",
+    "@types/node": "^22.10.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "jsdom": "^25.0.1",
+    "next": "^15.1.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "tsup": "^8.3.5",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  }
+}

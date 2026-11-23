@@ -1,0 +1,15 @@
+{
+  "248a57620e9a45678b91ffd583dfd91a": "Lanza tu app en <0>todos</0> los idiomas",
+  "a2267824de0545ac9ee8a151797a15a3": "¡Hola de nuevo, <0>{user}</0>! Lee la <1>documentación</1> para empezar.",
+  "ddb04a5400d75a41ce18a78a28fc3dd1": "Tienes {n, plural, =0 {ningún mensaje nuevo} one {<0>un mensaje nuevo</0>} other {<1>{v0, number}</1> mensajes nuevos}}.",
+  "d9169b339e6542f691cefe477b8aa6b3": "{branch, select, pro {Tienes el plan <0>Pro</0>.} other {Tienes el plan gratuito. <1>Mejóralo</1> por {v0, number, ::currency/USD} al mes.}}",
+  "78cfe5286db7598f405df3f1e17b0dd5": "Último despliegue: {date, date, medium}.",
+  "9b25e980d1d20debeaca0816d707d06b": "Idioma",
+  "dcadd93bdc2f52e1cb478bb945a27655": "Añadir mensaje",
+  "03dffd63baf682609ebd94090ccbdc19": "Quitar mensaje",
+  "02b6ed3fe4669657f0e34e4091871202": "Cambiar de plan",
+  "265e3a0eef7dd0f5a703a4261cdd0594": "{count, plural, one {# artículo} other {# artículos}} en tu carrito",
+  "56c8fc2d3f8b0c0b17baa328700b1cbc": "Inicio",
+  "74a8731c3e0af32e20791f9c2db3bc1a": "Precios",
+  "74fc56eb4fafbea802c48a5bff7dc668": "Mostrado en {language}"
+}

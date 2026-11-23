@@ -1,0 +1,15 @@
+{
+  "248a57620e9a45678b91ffd583dfd91a": "アプリを<0>あらゆる</0>言語で届けよう",
+  "a2267824de0545ac9ee8a151797a15a3": "<0>{user}</0>さん、おかえりなさい。まずは<1>ドキュメント</1>をご覧ください。",
+  "ddb04a5400d75a41ce18a78a28fc3dd1": "{n, plural, =0 {新着メッセージはありません} one {新着メッセージが<0>1件</0>あります} other {新着メッセージが<1>{v0, number}件</1>あります}}。",
+  "d9169b339e6542f691cefe477b8aa6b3": "{branch, select, pro {<0>Pro</0>プランをご利用中です。} other {無料プランをご利用中です。月額{v0, number, ::currency/USD}で<1>アップグレード</1>できます。}}",
+  "78cfe5286db7598f405df3f1e17b0dd5": "最終デプロイ: {date, date, medium}",
+  "9b25e980d1d20debeaca0816d707d06b": "言語",
+  "dcadd93bdc2f52e1cb478bb945a27655": "メッセージを追加",
+  "03dffd63baf682609ebd94090ccbdc19": "メッセージを削除",
+  "02b6ed3fe4669657f0e34e4091871202": "プランを切り替える",
+  "265e3a0eef7dd0f5a703a4261cdd0594": "カートに{count, plural, other {#点}}の商品があります",
+  "56c8fc2d3f8b0c0b17baa328700b1cbc": "ホーム",
+  "74a8731c3e0af32e20791f9c2db3bc1a": "料金",
+  "74fc56eb4fafbea802c48a5bff7dc668": "表示言語: {language}"
+}
