@@ -3,45 +3,112 @@
   "version": "0.1.0",
   "description": "React and Next.js bindings for Loqua: translate JSX with <T>, ICU messages with useLoqua(), dictionaries, and locale-aware formatting.",
   "license": "MIT",
+  "homepage": "https://github.com/JacobFV/loqua-react#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/JacobFV/loqua-react.git"
+  },
+  "bugs": {
+    "url": "https://github.com/JacobFV/loqua-react/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
   "type": "module",
-  "sideEffects": ["./dist/next.js", "./dist/next.cjs"],
-  "engines": { "node": ">=20" },
+  "sideEffects": [
+    "./dist/next.js",
+    "./dist/next.cjs"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
   "main": "./dist/index.cjs",
   "module": "./dist/index.js",
   "types": "./dist/index.d.ts",
+  "typesVersions": {
+    "*": {
+      "server": [
+        "./dist/server.d.ts"
+      ],
+      "next": [
+        "./dist/next.d.ts"
+      ],
+      "next/config": [
+        "./dist/next-config.d.ts"
+      ],
+      "next/middleware": [
+        "./dist/next-middleware.d.ts"
+      ]
+    }
+  },
   "exports": {
     ".": {
-      "import": { "types": "./dist/index.d.ts", "default": "./dist/index.js" },
-      "require": { "types": "./dist/index.d.cts", "default": "./dist/index.cjs" }
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
     },
     "./server": {
-      "import": { "types": "./dist/server.d.ts", "default": "./dist/server.js" },
-      "require": { "types": "./dist/server.d.cts", "default": "./dist/server.cjs" }
+      "import": {
+        "types": "./dist/server.d.ts",
+        "default": "./dist/server.js"
+      },
+      "require": {
+        "types": "./dist/server.d.cts",
+        "default": "./dist/server.cjs"
+      }
     },
     "./next": {
-      "import": { "types": "./dist/next.d.ts", "default": "./dist/next.js" },
-      "require": { "types": "./dist/next.d.cts", "default": "./dist/next.cjs" }
+      "import": {
+        "types": "./dist/next.d.ts",
+        "default": "./dist/next.js"
+      },
+      "require": {
+        "types": "./dist/next.d.cts",
+        "default": "./dist/next.cjs"
+      }
     },
     "./next/config": {
-      "import": { "types": "./dist/next-config.d.ts", "default": "./dist/next-config.js" },
-      "require": { "types": "./dist/next-config.d.cts", "default": "./dist/next-config.cjs" }
+      "import": {
+        "types": "./dist/next-config.d.ts",
+        "default": "./dist/next-config.js"
+      },
+      "require": {
+        "types": "./dist/next-config.d.cts",
+        "default": "./dist/next-config.cjs"
+      }
     },
     "./next/middleware": {
-      "import": { "types": "./dist/next-middleware.d.ts", "default": "./dist/next-middleware.js" },
-      "require": { "types": "./dist/next-middleware.d.cts", "default": "./dist/next-middleware.cjs" }
+      "import": {
+        "types": "./dist/next-middleware.d.ts",
+        "default": "./dist/next-middleware.js"
+      },
+      "require": {
+        "types": "./dist/next-middleware.d.cts",
+        "default": "./dist/next-middleware.cjs"
+      }
     },
     "./package.json": "./package.json"
   },
-  "files": ["dist", "README.md", "LICENSE"],
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
   "scripts": {
-    "build": "rm -rf dist && tsup",
+    "build": "tsup",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
-    "example:build": "cd examples/vite-app && pnpm install && pnpm build"
+    "example:build": "cd examples/vite-app && pnpm install && pnpm build",
+    "prepublishOnly": "pnpm build && pnpm test"
   },
   "dependencies": {
-    "@loqua/core": "link:../core"
+    "@loqua/core": "^0.1.0"
   },
   "peerDependencies": {
     "next": ">=14",
@@ -49,8 +116,12 @@
     "react-dom": ">=18"
   },
   "peerDependenciesMeta": {
-    "next": { "optional": true },
-    "react-dom": { "optional": true }
+    "next": {
+      "optional": true
+    },
+    "react-dom": {
+      "optional": true
+    }
   },
   "devDependencies": {
     "@testing-library/react": "^16.1.0",
@@ -64,5 +135,14 @@
     "tsup": "^8.3.5",
     "typescript": "^5.7.2",
     "vitest": "^2.1.8"
-  }
+  },
+  "keywords": [
+    "i18n",
+    "l10n",
+    "translation",
+    "react",
+    "nextjs",
+    "icu",
+    "loqua"
+  ]
 }

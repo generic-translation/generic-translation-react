@@ -1,6 +1,6 @@
 # @loqua/react
 
-> **Not on npm yet.** The `@loqua/*` packages and the `loqua` CLI are not published to the npm registry, so the `npm install` / `npx loqua` commands below will not work as written until they are. For now, clone [JacobFV/loqua](https://github.com/JacobFV/loqua) with `--recurse-submodules`, run `pnpm run bootstrap`, and link the packages (`pnpm add link:/path/to/loqua/packages/react`) or run the CLI with `node /path/to/loqua/packages/cli/dist/cli.js`.
+> **Not on npm yet.** The `@loqua/*` packages are built and verified for publishing but have not been published to the npm registry yet, so the `npm install` / `npx @loqua/cli` commands below will not work until they are. The command-line tool is the `@loqua/cli` package (the unscoped name `loqua` is taken on npm by an unrelated project); once installed it provides a `loqua` binary. Until release, clone [JacobFV/loqua](https://github.com/JacobFV/loqua) with `--recurse-submodules`, run `pnpm run bootstrap`, and link the packages (for example `pnpm add link:/path/to/loqua/packages/react`) or run the CLI with `node /path/to/loqua/packages/cli/dist/cli.js`.
 
 React and Next.js bindings for [Loqua](https://loqua-web.jacobfv123.workers.dev): translate JSX
 with `<T>`, ICU strings with `useLoqua()`, dictionary entries with `useDictionary()`, and format
@@ -52,7 +52,7 @@ function App({ user, count }) {
 }
 ```
 
-Run `loqua translate` (the Loqua CLI) to extract every `<T>`, `t("…")` and dictionary entry and to
+Run `npx @loqua/cli translate` (the Loqua CLI) to extract every `<T>`, `t("…")` and dictionary entry and to
 write `public/_loqua/{locale}.json`, or publish to the Loqua CDN and pass `projectId` instead of
 `loadTranslations`.
 
