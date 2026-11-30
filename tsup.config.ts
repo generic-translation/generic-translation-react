@@ -9,7 +9,7 @@ const shared = {
   target: "es2020",
   // Cross-entry imports stay as package self-references so that the client
   // context and the request-scoped store exist exactly once at runtime.
-  external: ["react", "react-dom", "next", /^next\//, "@loqua/core", /^@loqua\/react(\/.*)?$/],
+  external: ["react", "react-dom", "next", /^next\//, "@generic-translation/core", /^@generic-translation\/react(\/.*)?$/],
 };
 
 export default defineConfig([

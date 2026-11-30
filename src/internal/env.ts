@@ -27,9 +27,9 @@ export function logOnce(level: "error" | "warn", message: string): void {
 }
 
 export function devError(message: string): void {
-  if (isDev()) logOnce("error", `[loqua] ${message}`);
+  if (isDev()) logOnce("error", `[generic-translation] ${message}`);
 }
 
 export function devWarn(message: string): void {
-  if (isDev()) logOnce("warn", `[loqua] ${message}`);
+  if (isDev()) logOnce("warn", `[generic-translation] ${message}`);
 }

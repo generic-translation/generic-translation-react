@@ -1,8 +1,8 @@
 import { createContext } from "react";
-import { DEFAULT_SOURCE_LOCALE } from "@loqua/core";
+import { DEFAULT_SOURCE_LOCALE } from "@generic-translation/core";
 import type { FlatDictionary, MissingEntry } from "./internal/translate";
 
-export interface LoquaContextValue {
+export interface GenericTranslationContextValue {
   /** The locale currently being rendered. */
   locale: string;
   /** The locale the source content is written in. */
@@ -22,8 +22,8 @@ export interface LoquaContextValue {
 
 const EMPTY = Object.freeze({}) as Record<string, string>;
 
-/** Used when a component renders outside any `<LoquaProvider>`: everything shows its source content. */
-export const defaultContextValue: LoquaContextValue = {
+/** Used when a component renders outside any `<GenericTranslationProvider>`: everything shows its source content. */
+export const defaultContextValue: GenericTranslationContextValue = {
   locale: DEFAULT_SOURCE_LOCALE,
   defaultLocale: DEFAULT_SOURCE_LOCALE,
   locales: [DEFAULT_SOURCE_LOCALE],
@@ -33,5 +33,5 @@ export const defaultContextValue: LoquaContextValue = {
   isLoading: false,
 };
 
-export const LoquaContext = createContext<LoquaContextValue>(defaultContextValue);
-LoquaContext.displayName = "LoquaContext";
+export const GenericTranslationContext = createContext<GenericTranslationContextValue>(defaultContextValue);
+GenericTranslationContext.displayName = "GenericTranslationContext";

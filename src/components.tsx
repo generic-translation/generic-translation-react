@@ -1,12 +1,12 @@
 import { useContext, type ReactNode, type SelectHTMLAttributes } from "react";
-import { getLocaleProperties } from "@loqua/core";
-import { LoquaContext } from "./context";
+import { getLocaleProperties } from "@generic-translation/core";
+import { GenericTranslationContext } from "./context";
 import { createComponents } from "./internal/components";
 import { translateJsx } from "./internal/translate";
 import { useTranslateEnv } from "./hooks";
 
 const components = createComponents(() => {
-  const { locale, defaultLocale } = useContext(LoquaContext);
+  const { locale, defaultLocale } = useContext(GenericTranslationContext);
   return { locale, defaultLocale };
 });
 
@@ -50,7 +50,7 @@ export interface LocaleSelectorProps
 
 /** A plain `<select>` that switches the locale. Each language is listed in its own name. */
 export function LocaleSelector({ locales, names, showEmoji, onChange, ...rest }: LocaleSelectorProps): ReactNode {
-  const ctx = useContext(LoquaContext);
+  const ctx = useContext(GenericTranslationContext);
   const options = locales ?? ctx.locales;
   return (
     <select

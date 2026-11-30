@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
-import { hashSourceSync } from "@loqua/core";
-import { serializeChildren } from "@loqua/react";
+import { hashSourceSync } from "@generic-translation/core";
+import { serializeChildren } from "@generic-translation/react";
 
 /** Build a translation map from `[sourceJsxOrIcuString, translation, context?]` rows. */
 export function translations(...rows: [ReactNode, string, string?][]): Record<string, string> {

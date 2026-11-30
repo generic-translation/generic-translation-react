@@ -14,11 +14,11 @@
     "types": ["node"],
     "baseUrl": ".",
     "paths": {
-      "@loqua/react": ["./src/index.ts"],
-      "@loqua/react/server": ["./src/server.ts"],
-      "@loqua/react/next": ["./src/next.ts"],
-      "@loqua/react/next/config": ["./src/next-config.ts"],
-      "@loqua/react/next/middleware": ["./src/next-middleware.ts"]
+      "@generic-translation/react": ["./src/index.ts"],
+      "@generic-translation/react/server": ["./src/server.ts"],
+      "@generic-translation/react/next": ["./src/next.ts"],
+      "@generic-translation/react/next/config": ["./src/next-config.ts"],
+      "@generic-translation/react/next/middleware": ["./src/next-middleware.ts"]
     }
   },
   "include": ["src", "test", "tsup.config.ts", "vitest.config.ts"]

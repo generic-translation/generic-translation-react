@@ -2,7 +2,7 @@ import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-libra
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
   LocaleSelector,
-  LoquaProvider,
+  GenericTranslationProvider,
   T,
   Var,
   useDictionary,
@@ -10,9 +10,9 @@ import {
   useLocaleDirection,
   useLocaleProperties,
   useLocales,
-  useLoqua,
+  useGenericTranslation,
   useSetLocale,
-} from "@loqua/react";
+} from "@generic-translation/react";
 import { h, translations } from "./helpers";
 
 const greeting = (name: string) => (
@@ -27,7 +27,7 @@ const maps: Record<string, Record<string, string>> = {
 };
 
 function App() {
-  const t = useLoqua();
+  const t = useGenericTranslation();
   const locale = useLocale();
   const setLocale = useSetLocale();
   return (
@@ -42,7 +42,7 @@ function App() {
 }
 
 function clearPersistence() {
-  document.cookie = "loqua-locale=; path=/; max-age=0";
+  document.cookie = "generic-translation-locale=; path=/; max-age=0";
   window.localStorage.clear();
   document.documentElement.removeAttribute("lang");
   document.documentElement.removeAttribute("dir");
@@ -55,12 +55,12 @@ afterEach(() => {
   vi.unstubAllEnvs();
 });
 
-describe("LoquaProvider", () => {
+describe("GenericTranslationProvider", () => {
   it("renders the initial locale with the supplied translations", () => {
     render(
-      <LoquaProvider locale="fr" defaultLocale="en" locales={["fr", "es"]} translations={maps.fr}>
+      <GenericTranslationProvider locale="fr" defaultLocale="en" locales={["fr", "es"]} translations={maps.fr}>
         <App />
-      </LoquaProvider>,
+      </GenericTranslationProvider>,
     );
     expect(screen.getByTestId("t").innerHTML).toBe("Bonjour <b>Ada</b>");
     expect(screen.getByTestId("s").textContent).toBe(`Panier (${new Intl.NumberFormat("fr").format(1234)})`);
@@ -78,7 +78,7 @@ describe("LoquaProvider", () => {
     );
     const onLocaleChange = vi.fn();
     render(
-      <LoquaProvider
+      <GenericTranslationProvider
         locale="fr"
         defaultLocale="en"
         locales={["fr", "es"]}
@@ -87,7 +87,7 @@ describe("LoquaProvider", () => {
         onLocaleChange={onLocaleChange}
       >
         <App />
-      </LoquaProvider>,
+      </GenericTranslationProvider>,
     );
     fireEvent.click(screen.getByText("es"));
     await waitFor(() => expect(loadTranslations).toHaveBeenCalledWith("es"));
@@ -101,17 +101,17 @@ describe("LoquaProvider", () => {
     expect(screen.getByTestId("s").textContent).toBe("Cart (1,234)");
     expect(onLocaleChange).toHaveBeenCalledWith("es");
     expect(document.documentElement.lang).toBe("es");
-    expect(document.cookie).toContain("loqua-locale=es");
-    expect(window.localStorage.getItem("loqua-locale")).toBe("es");
+    expect(document.cookie).toContain("generic-translation-locale=es");
+    expect(window.localStorage.getItem("generic-translation-locale")).toBe("es");
     expect(screen.getByTestId("select").getAttribute("aria-busy")).toBeNull();
   });
 
   it("switching back to the default locale needs no load; maps are cached", async () => {
     const loadTranslations = vi.fn(async (locale: string) => maps[locale] ?? {});
     render(
-      <LoquaProvider defaultLocale="en" locales={["fr", "es"]} loadTranslations={loadTranslations} detectLocale={false}>
+      <GenericTranslationProvider defaultLocale="en" locales={["fr", "es"]} loadTranslations={loadTranslations} detectLocale={false}>
         <App />
-      </LoquaProvider>,
+      </GenericTranslationProvider>,
     );
     expect(screen.getByTestId("t").innerHTML).toBe("Hello <b>Ada</b>");
     const select = screen.getByTestId("select") as HTMLSelectElement;
@@ -129,10 +129,10 @@ describe("LoquaProvider", () => {
 
   it("sets dir=rtl for right-to-left locales", async () => {
     render(
-      <LoquaProvider defaultLocale="en" locales={["ar"]} loadTranslations={async (l) => maps[l] ?? {}} detectLocale={false}>
+      <GenericTranslationProvider defaultLocale="en" locales={["ar"]} loadTranslations={async (l) => maps[l] ?? {}} detectLocale={false}>
         <App />
         <Direction />
-      </LoquaProvider>,
+      </GenericTranslationProvider>,
     );
     function Direction() {
       const direction = useLocaleDirection();
@@ -153,12 +153,12 @@ describe("LoquaProvider", () => {
   });
 
   it("adopts the saved locale after mount when no locale prop is given", async () => {
-    document.cookie = "loqua-locale=fr; path=/";
+    document.cookie = "generic-translation-locale=fr; path=/";
     const loadTranslations = vi.fn(async (locale: string) => maps[locale] ?? {});
     render(
-      <LoquaProvider defaultLocale="en" locales={["fr", "es"]} loadTranslations={loadTranslations}>
+      <GenericTranslationProvider defaultLocale="en" locales={["fr", "es"]} loadTranslations={loadTranslations}>
         <App />
-      </LoquaProvider>,
+      </GenericTranslationProvider>,
     );
     // first render is always the default locale (matches what a server would have sent)
     expect(screen.getByTestId("t").innerHTML).toBe("Hello <b>Ada</b>");
@@ -166,11 +166,11 @@ describe("LoquaProvider", () => {
   });
 
   it("an explicit locale prop wins over saved preferences and follows prop changes", async () => {
-    document.cookie = "loqua-locale=es; path=/";
+    document.cookie = "generic-translation-locale=es; path=/";
     const view = (locale: string) => (
-      <LoquaProvider locale={locale} defaultLocale="en" locales={["fr", "es"]} translations={maps[locale]}>
+      <GenericTranslationProvider locale={locale} defaultLocale="en" locales={["fr", "es"]} translations={maps[locale]}>
         <App />
-      </LoquaProvider>
+      </GenericTranslationProvider>
     );
     const { rerender } = render(view("fr"));
     await act(async () => {});
@@ -182,9 +182,9 @@ describe("LoquaProvider", () => {
 
   it("loads translations for a locale given without a map", async () => {
     render(
-      <LoquaProvider locale="fr" defaultLocale="en" locales={["fr"]} loadTranslations={async (l) => maps[l] ?? {}}>
+      <GenericTranslationProvider locale="fr" defaultLocale="en" locales={["fr"]} loadTranslations={async (l) => maps[l] ?? {}}>
         <App />
-      </LoquaProvider>,
+      </GenericTranslationProvider>,
     );
     expect(screen.getByTestId("t").innerHTML).toBe("Hello <b>Ada</b>");
     await waitFor(() => expect(screen.getByTestId("t").innerHTML).toBe("Bonjour <b>Ada</b>"));
@@ -193,7 +193,7 @@ describe("LoquaProvider", () => {
   it("a failing loader degrades to source content", async () => {
     vi.spyOn(console, "warn").mockImplementation(() => {});
     render(
-      <LoquaProvider
+      <GenericTranslationProvider
         defaultLocale="en"
         locales={["es"]}
         detectLocale={false}
@@ -202,7 +202,7 @@ describe("LoquaProvider", () => {
         }}
       >
         <App />
-      </LoquaProvider>,
+      </GenericTranslationProvider>,
     );
     fireEvent.click(screen.getByText("es"));
     await waitFor(() => expect(screen.getByTestId("locale").textContent).toBe("es"));
@@ -216,9 +216,9 @@ describe("LoquaProvider", () => {
     });
     vi.stubGlobal("fetch", fetchMock);
     render(
-      <LoquaProvider defaultLocale="en" locales={["es"]} projectId="prj_demo" baseUrl="https://cdn.test" detectLocale={false}>
+      <GenericTranslationProvider defaultLocale="en" locales={["es"]} projectId="prj_demo" baseUrl="https://cdn.test" detectLocale={false}>
         <App />
-      </LoquaProvider>,
+      </GenericTranslationProvider>,
     );
     fireEvent.click(screen.getByText("es"));
     await waitFor(() => expect(screen.getByTestId("t").innerHTML).toBe("Hola <b>Ada</b>"));
@@ -234,10 +234,10 @@ describe("LoquaProvider", () => {
       return <button onClick={() => void setLocale("zz")}>bad</button>;
     }
     render(
-      <LoquaProvider defaultLocale="en" locales={["fr"]} detectLocale={false}>
+      <GenericTranslationProvider defaultLocale="en" locales={["fr"]} detectLocale={false}>
         <App />
         <Bad />
-      </LoquaProvider>,
+      </GenericTranslationProvider>,
     );
     fireEvent.click(screen.getByText("bad"));
     await act(async () => {});
@@ -245,9 +245,9 @@ describe("LoquaProvider", () => {
   });
 });
 
-describe("useLoqua / useDictionary", () => {
+describe("useGenericTranslation / useDictionary", () => {
   function Strings() {
-    const t = useLoqua();
+    const t = useGenericTranslation();
     const d = useDictionary();
     return (
       <ul>
@@ -273,9 +273,9 @@ describe("useLoqua / useDictionary", () => {
   it("formats source messages in the default locale", () => {
     vi.spyOn(console, "warn").mockImplementation(() => {});
     render(
-      <LoquaProvider defaultLocale="en" locales={["fr"]} dictionary={dictionary} detectLocale={false}>
+      <GenericTranslationProvider defaultLocale="en" locales={["fr"]} dictionary={dictionary} detectLocale={false}>
         <Strings />
-      </LoquaProvider>,
+      </GenericTranslationProvider>,
     );
     expect(screen.getByTestId("plural").textContent).toBe("3 files");
     expect(screen.getByTestId("context").textContent).toBe("Open|Open");
@@ -286,9 +286,9 @@ describe("useLoqua / useDictionary", () => {
   it("translates by hash (+context) and falls back on invalid translations", () => {
     vi.spyOn(console, "warn").mockImplementation(() => {});
     render(
-      <LoquaProvider locale="fr" defaultLocale="en" locales={["fr"]} translations={fr} dictionary={dictionary}>
+      <GenericTranslationProvider locale="fr" defaultLocale="en" locales={["fr"]} translations={fr} dictionary={dictionary}>
         <Strings />
-      </LoquaProvider>,
+      </GenericTranslationProvider>,
     );
     expect(screen.getByTestId("plural").textContent).toBe("3 fichiers");
     expect(screen.getByTestId("context").textContent).toBe("Ouvrir|Ouvert");
@@ -300,7 +300,7 @@ describe("useLoqua / useDictionary", () => {
   it("returns the raw source when the source itself is not valid ICU", () => {
     vi.spyOn(console, "error").mockImplementation(() => {});
     function Bad() {
-      const t = useLoqua();
+      const t = useGenericTranslation();
       return <p data-testid="bad">{t("Oops {")}</p>;
     }
     render(<Bad />);
@@ -326,9 +326,9 @@ describe("devApiKey", () => {
     });
     vi.stubGlobal("fetch", fetchMock);
     render(
-      <LoquaProvider locale="de" defaultLocale="en" locales={["de"]} translations={{}} projectId="prj_demo" baseUrl="https://api.test" devApiKey="lq-api-dev">
+      <GenericTranslationProvider locale="de" defaultLocale="en" locales={["de"]} translations={{}} projectId="prj_demo" baseUrl="https://api.test" devApiKey="gt-api-dev">
         <App />
-      </LoquaProvider>,
+      </GenericTranslationProvider>,
     );
     expect(screen.getByTestId("t").innerHTML).toBe("Hello <b>Ada</b>");
     await waitFor(() => expect(screen.getByTestId("t").innerHTML).toBe("Hallo <b>Ada</b>"));
@@ -342,7 +342,7 @@ describe("devApiKey", () => {
       "Cart ({count, number})",
       "Hello <0>{v0}</0>",
     ]);
-    expect(JSON.stringify(init?.headers)).toContain("lq-api-dev");
+    expect(JSON.stringify(init?.headers)).toContain("gt-api-dev");
   });
 
   it("is ignored with a loud error in production", async () => {
@@ -351,9 +351,9 @@ describe("devApiKey", () => {
     const fetchMock = vi.fn();
     vi.stubGlobal("fetch", fetchMock);
     render(
-      <LoquaProvider locale="de" defaultLocale="en" locales={["de"]} translations={{}} projectId="prj_demo" devApiKey="lq-api-dev">
+      <GenericTranslationProvider locale="de" defaultLocale="en" locales={["de"]} translations={{}} projectId="prj_demo" devApiKey="gt-api-dev">
         <T>Hello</T>
-      </LoquaProvider>,
+      </GenericTranslationProvider>,
     );
     await new Promise((resolve) => setTimeout(resolve, 120));
     expect(fetchMock).not.toHaveBeenCalled();

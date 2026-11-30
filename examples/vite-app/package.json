@@ -1,5 +1,5 @@
 {
-  "name": "loqua-vite-example",
+  "name": "generic-translation-vite-example",
   "private": true,
   "version": "0.0.0",
   "type": "module",
@@ -10,8 +10,8 @@
     "translations": "node scripts/demo-translations.mjs"
   },
   "dependencies": {
-    "@loqua/core": "link:../../../core",
-    "@loqua/react": "link:../..",
+    "@generic-translation/core": "link:../../../core",
+    "@generic-translation/react": "link:../..",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
   },

@@ -3,11 +3,11 @@ import {
   DEFAULT_SOURCE_LOCALE,
   determineLocale,
   getLocaleDirection,
-  Loqua,
+  GenericTranslation,
   requiresTranslation,
   standardizeLocale,
-} from "@loqua/core";
-import { LoquaContext, type LoquaContextValue } from "./context";
+} from "@generic-translation/core";
+import { GenericTranslationContext, type GenericTranslationContextValue } from "./context";
 import { devWarn, isProduction, logOnce } from "./internal/env";
 import {
   allLocales,
@@ -20,7 +20,7 @@ import { flattenDictionary, type Dictionary, type MissingEntry } from "./interna
 
 export type TranslationMap = Record<string, string>;
 
-export interface LoquaProviderProps {
+export interface GenericTranslationProviderProps {
   children?: ReactNode;
   /**
    * The locale to render. Supply it (together with `translations`) when rendering on a server
@@ -34,11 +34,11 @@ export interface LoquaProviderProps {
   locales?: string[];
   /** Translation map for the initial locale (`{ [hash]: message }`). */
   translations?: TranslationMap;
-  /** Load the translation map of a locale, e.g. `(l) => fetch(`/_loqua/${l}.json`).then(r => r.json())`. */
+  /** Load the translation map of a locale, e.g. `(l) => fetch(`/_generic-translation/${l}.json`).then(r => r.json())`. */
   loadTranslations?: (locale: string) => Promise<TranslationMap>;
-  /** With no `loadTranslations`, translations are fetched from the Loqua CDN for this project. */
+  /** With no `loadTranslations`, translations are fetched from the Generic Translation CDN for this project. */
   projectId?: string;
-  /** Loqua API origin. Defaults to the hosted API. */
+  /** Generic Translation API origin. Defaults to the hosted API. */
   baseUrl?: string;
   /**
    * DEVELOPMENT ONLY. A project API key used to translate missing strings on demand while you
@@ -54,7 +54,7 @@ export interface LoquaProviderProps {
   /** Keep `<html lang>` and `<html dir>` in sync with the locale. Default `true`. */
   updateHtmlAttributes?: boolean;
   /**
-   * For apps whose server decides the locale from the URL/cookie (e.g. Next.js with the Loqua
+   * For apps whose server decides the locale from the URL/cookie (e.g. Next.js with the Generic Translation
    * middleware): switching locale saves the cookie and navigates to the localized URL instead
    * of swapping translations in place.
    */
@@ -84,7 +84,7 @@ function needsTranslation(defaultLocale: string, locale: string): boolean {
 function readPersistedLocales(): string[] {
   const found: string[] = [];
   try {
-    const match = /(?:^|;\s*)loqua-locale=([^;]+)/.exec(document.cookie);
+    const match = /(?:^|;\s*)generic-translation-locale=([^;]+)/.exec(document.cookie);
     if (match) found.push(decodeURIComponent(match[1]!));
   } catch {
     // no cookie access
@@ -111,8 +111,8 @@ function persistLocale(locale: string): void {
   }
 }
 
-/** Client-side root of Loqua: holds the locale, its translations and the dictionary. */
-export function LoquaProvider(props: LoquaProviderProps): ReactNode {
+/** Client-side root of Generic Translation: holds the locale, its translations and the dictionary. */
+export function GenericTranslationProvider(props: GenericTranslationProviderProps): ReactNode {
   const defaultLocale = std(props.defaultLocale ?? DEFAULT_SOURCE_LOCALE);
   const localesKey = (props.locales ?? []).join(",");
   const locales = useMemo(
@@ -139,7 +139,7 @@ export function LoquaProvider(props: LoquaProviderProps): ReactNode {
   const loader =
     props.loadTranslations ??
     (props.projectId
-      ? (target: string) => new Loqua({ projectId: props.projectId, baseUrl: props.baseUrl }).fetchCdn(target)
+      ? (target: string) => new GenericTranslation({ projectId: props.projectId, baseUrl: props.baseUrl }).fetchCdn(target)
       : undefined);
 
   const hasMap = (target: string) =>
@@ -157,7 +157,7 @@ export function LoquaProvider(props: LoquaProviderProps): ReactNode {
       .then(() => (load ? load(target) : EMPTY))
       .then((map) => (map && typeof map === "object" ? map : EMPTY))
       .catch((error: unknown) => {
-        logOnce("warn", `[loqua] could not load translations for "${target}": ${(error as Error)?.message ?? error}`);
+        logOnce("warn", `[generic-translation] could not load translations for "${target}": ${(error as Error)?.message ?? error}`);
         return EMPTY;
       })
       .then((map) => {
@@ -261,7 +261,7 @@ export function LoquaProvider(props: LoquaProviderProps): ReactNode {
   if (devKey && isProduction()) {
     logOnce(
       "error",
-      "[loqua] SECURITY WARNING: `devApiKey` was passed to <LoquaProvider> in a production build. " +
+      "[generic-translation] SECURITY WARNING: `devApiKey` was passed to <GenericTranslationProvider> in a production build. " +
         "API keys must never ship to browsers. The key is being ignored; remove it and publish " +
         "translations with the CLI or CDN instead.",
     );
@@ -277,7 +277,7 @@ export function LoquaProvider(props: LoquaProviderProps): ReactNode {
     queue.current.clear();
     const { props: p } = latest.current;
     if (!p.devApiKey || entries.length === 0) return;
-    const client = new Loqua({ projectId: p.projectId, apiKey: p.devApiKey, baseUrl: p.baseUrl });
+    const client = new GenericTranslation({ projectId: p.projectId, apiKey: p.devApiKey, baseUrl: p.baseUrl });
     const byLocale = new Map<string, (MissingEntry & { locale: string })[]>();
     for (const entry of entries) {
       const group = byLocale.get(entry.locale) ?? [];
@@ -303,7 +303,7 @@ export function LoquaProvider(props: LoquaProviderProps): ReactNode {
             setLoaded((previous) => ({ ...previous, [target]: { ...previous[target], ...additions } }));
           }
         } catch (error) {
-          logOnce("warn", `[loqua] development translation failed: ${(error as Error)?.message ?? error}`);
+          logOnce("warn", `[generic-translation] development translation failed: ${(error as Error)?.message ?? error}`);
         }
       }
     }
@@ -340,7 +340,7 @@ export function LoquaProvider(props: LoquaProviderProps): ReactNode {
   const dictionary = useMemo(() => flattenDictionary(props.dictionary), [props.dictionary]);
   const canReport = devEnabled && !awaitingLoad;
 
-  const value = useMemo<LoquaContextValue>(
+  const value = useMemo<GenericTranslationContextValue>(
     () => ({
       locale,
       defaultLocale,
@@ -354,9 +354,9 @@ export function LoquaProvider(props: LoquaProviderProps): ReactNode {
     [locale, defaultLocale, locales, translations, dictionary, setLocale, pending, canReport, reportMissing],
   );
 
-  return <LoquaContext.Provider value={value}>{children(props)}</LoquaContext.Provider>;
+  return <GenericTranslationContext.Provider value={value}>{children(props)}</GenericTranslationContext.Provider>;
 }
 
-function children(props: LoquaProviderProps): ReactNode {
+function children(props: GenericTranslationProviderProps): ReactNode {
   return props.children;
 }

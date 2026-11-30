@@ -4,23 +4,23 @@ import {
   Branch,
   Currency,
   DateTime,
-  LoquaProvider,
+  GenericTranslationProvider,
   Num,
   Plural,
   RelativeTime,
   T,
   Var,
   serializeChildren,
-} from "@loqua/react";
+} from "@generic-translation/react";
 import { translations } from "./helpers";
 
 afterEach(cleanup);
 
 function renderIn(locale: string, map: Record<string, string>, ui: React.ReactNode) {
   return render(
-    <LoquaProvider locale={locale} defaultLocale="en" locales={["fr", "es", "ja", "ru", "ar", "de"]} translations={map}>
+    <GenericTranslationProvider locale={locale} defaultLocale="en" locales={["fr", "es", "ja", "ru", "ar", "de"]} translations={map}>
       <div data-testid="root">{ui}</div>
-    </LoquaProvider>,
+    </GenericTranslationProvider>,
   );
 }
 

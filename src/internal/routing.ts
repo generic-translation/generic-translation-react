@@ -1,8 +1,8 @@
 export type LocalePrefix = "always" | "as-needed" | "never";
 
-export const LOCALE_COOKIE = "loqua-locale";
-export const LOCALE_HEADER = "x-loqua-locale";
-export const LOCALE_STORAGE_KEY = "loqua-locale";
+export const LOCALE_COOKIE = "generic-translation-locale";
+export const LOCALE_HEADER = "x-generic-translation-locale";
+export const LOCALE_STORAGE_KEY = "generic-translation-locale";
 
 export interface RoutingOptions {
   locales: string[];

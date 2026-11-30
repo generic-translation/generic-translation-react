@@ -12,7 +12,7 @@ import {
   requiresTranslation,
   serializeJsx,
   type MessageNode,
-} from "@loqua/core";
+} from "@generic-translation/core";
 import { devError, devWarn } from "./env";
 import { toJsxNodes, type Slots } from "./jsx";
 
@@ -266,7 +266,7 @@ export function translateString(
 
 export type TranslateFunction = (message: string, values?: MessageValues) => string;
 
-/** Build the `t()` function returned by `useLoqua()` / `getLoqua()`. */
+/** Build the `t()` function returned by `useGenericTranslation()` / `getGenericTranslation()`. */
 export function createT(env: TranslateEnv): TranslateFunction {
   return (message, values) => {
     if (typeof message !== "string") return String(message ?? "");

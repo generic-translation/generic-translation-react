@@ -1,8 +1,8 @@
 import { Fragment } from "react";
 import { describe, expect, it, vi } from "vitest";
-import { escapeMessage, hashSourceSync, serializeJsx, validateMessage } from "@loqua/core";
-import { Branch, Currency, DateTime, Num, Plural, RelativeTime, T, Var, serializeChildren } from "@loqua/react";
-import * as server from "@loqua/react/server";
+import { escapeMessage, hashSourceSync, serializeJsx, validateMessage } from "@generic-translation/core";
+import { Branch, Currency, DateTime, Num, Plural, RelativeTime, T, Var, serializeChildren } from "@generic-translation/react";
+import * as server from "@generic-translation/react/server";
 import { toJsxNodes } from "../src/internal/jsx";
 
 function message(jsx: React.ReactElement<{ children?: React.ReactNode; context?: string }>): string {

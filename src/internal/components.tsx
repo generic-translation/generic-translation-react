@@ -5,7 +5,7 @@ import {
   formatNum,
   formatRelativeTime,
   formatRelativeTimeFromDate,
-} from "@loqua/core";
+} from "@generic-translation/core";
 import { mark } from "./markers";
 import { PLURAL_KEYS } from "./jsx";
 

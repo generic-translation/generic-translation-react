@@ -1,10 +1,10 @@
-// Writes the demo translation maps in public/_loqua/.
+// Writes the demo translation maps in public/_generic-translation/.
 //
-// In a real project you never write these by hand: `loqua translate` scans your source,
-// sends new strings to the Loqua API and writes the same files. This script only exists so
+// In a real project you never write these by hand: `generic-translation translate` scans your source,
+// sends new strings to the Generic Translation API and writes the same files. This script only exists so
 // the example runs without an account. Keys are hashes of the ICU source message (+ context).
 import { mkdirSync, writeFileSync } from "node:fs";
-import { hashSourceSync, messagesCompatible } from "@loqua/core";
+import { hashSourceSync, messagesCompatible } from "@generic-translation/core";
 
 /** [source message, context | undefined, { locale: translation }] */
 const entries = [
@@ -62,9 +62,9 @@ for (const [source, context, translations] of entries) {
   }
 }
 
-const out = new URL("../public/_loqua/", import.meta.url);
+const out = new URL("../public/_generic-translation/", import.meta.url);
 mkdirSync(out, { recursive: true });
 for (const [locale, map] of Object.entries(maps)) {
   writeFileSync(new URL(`${locale}.json`, out), JSON.stringify(map, null, 2) + "\n");
-  console.log(`wrote public/_loqua/${locale}.json (${Object.keys(map).length} strings)`);
+  console.log(`wrote public/_generic-translation/${locale}.json (${Object.keys(map).length} strings)`);
 }

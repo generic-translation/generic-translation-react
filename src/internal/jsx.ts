@@ -1,5 +1,5 @@
 import { Fragment, isValidElement, type ReactElement, type ReactNode } from "react";
-import type { JsxNode } from "@loqua/core";
+import type { JsxNode } from "@generic-translation/core";
 import { isClientReference, kindOf } from "./markers";
 
 export const PLURAL_KEYS = ["zero", "one", "two", "few", "many"] as const;
@@ -39,7 +39,7 @@ function describe(value: unknown): string {
 }
 
 /**
- * Convert the React children of `<T>` into the `JsxNode` tree defined by the Loqua spec.
+ * Convert the React children of `<T>` into the `JsxNode` tree defined by the Generic Translation spec.
  *
  * The walk happens in *emission order* (the order `serializeJsx` writes things out), which is
  * what makes the slot tables line up with tag numbers and auto-assigned variable names:

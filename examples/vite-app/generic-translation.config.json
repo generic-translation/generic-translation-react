@@ -4,6 +4,6 @@
   "locales": ["es", "fr", "ja"],
   "src": ["src/**/*.{ts,tsx}"],
   "dictionary": "dictionary.json",
-  "output": "public/_loqua/[locale].json",
+  "output": "public/_generic-translation/[locale].json",
   "publish": false
 }

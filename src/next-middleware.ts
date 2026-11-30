@@ -1,5 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server.js";
-import { determineLocale, parseAcceptLanguage } from "@loqua/core";
+import { determineLocale, parseAcceptLanguage } from "@generic-translation/core";
 import {
   allLocales,
   LOCALE_COOKIE,
@@ -8,7 +8,7 @@ import {
   type LocalePrefix,
 } from "./internal/routing";
 
-export interface LoquaMiddlewareOptions {
+export interface GenericTranslationMiddlewareOptions {
   /** Locales you translate into (the default locale is added automatically). */
   locales: string[];
   defaultLocale: string;
@@ -25,14 +25,14 @@ export interface LoquaMiddlewareOptions {
    * are internally rewritten to `/{locale}/…`; set `false` to only set the header and cookie.
    */
   localeSegment?: boolean;
-  /** Path prefixes the middleware leaves alone. Default: `/_next`, `/_loqua`, `/api`, and any file with an extension. */
+  /** Path prefixes the middleware leaves alone. Default: `/_next`, `/_generic-translation`, `/api`, and any file with an extension. */
   ignore?: (pathname: string) => boolean;
 }
 
 function defaultIgnore(pathname: string): boolean {
   return (
     pathname.startsWith("/_next") ||
-    pathname.startsWith("/_loqua") ||
+    pathname.startsWith("/_generic-translation") ||
     pathname === "/api" ||
     pathname.startsWith("/api/") ||
     /\.[^/]+$/.test(pathname)
@@ -47,14 +47,14 @@ function join(locale: string, rest: string): string {
  * Locale routing for the Next.js middleware:
  *
  *     // middleware.ts
- *     import { createLoquaMiddleware } from "@loqua/react/next/middleware";
- *     export default createLoquaMiddleware({ locales: ["es", "fr"], defaultLocale: "en" });
- *     export const config = { matcher: ["/((?!api|_next|_loqua|.*\\..*).*)"] };
+ *     import { createGenericTranslationMiddleware } from "@generic-translation/react/next/middleware";
+ *     export default createGenericTranslationMiddleware({ locales: ["es", "fr"], defaultLocale: "en" });
+ *     export const config = { matcher: ["/((?!api|_next|_generic-translation|.*\\..*).*)"] };
  *
- * Resolution order: locale in the URL, `loqua-locale` cookie, `Accept-Language`, default locale.
- * The result is forwarded to Server Components in the `x-loqua-locale` request header.
+ * Resolution order: locale in the URL, `generic-translation-locale` cookie, `Accept-Language`, default locale.
+ * The result is forwarded to Server Components in the `x-generic-translation-locale` request header.
  */
-export function createLoquaMiddleware(options: LoquaMiddlewareOptions) {
+export function createGenericTranslationMiddleware(options: GenericTranslationMiddlewareOptions) {
   const locales = allLocales(options.defaultLocale, options.locales);
   const defaultLocale = options.defaultLocale;
   const mode: LocalePrefix = options.localePrefix ?? "as-needed";
@@ -103,7 +103,7 @@ export function createLoquaMiddleware(options: LoquaMiddlewareOptions) {
     return finish(request, NextResponse.next({ request: { headers } }), locale);
   };
 
-  return function loquaMiddleware(request: NextRequest): NextResponse {
+  return function genericTranslationMiddleware(request: NextRequest): NextResponse {
     const { pathname } = request.nextUrl;
     if (ignore(pathname)) return NextResponse.next();
 

@@ -1,15 +1,15 @@
 {
-  "name": "@loqua/react",
+  "name": "@generic-translation/react",
   "version": "0.1.0",
-  "description": "React and Next.js bindings for Loqua: translate JSX with <T>, ICU messages with useLoqua(), dictionaries, and locale-aware formatting.",
+  "description": "React and Next.js bindings for Generic Translation: translate JSX with <T>, ICU messages with useGenericTranslation(), dictionaries, and locale-aware formatting.",
   "license": "MIT",
-  "homepage": "https://github.com/JacobFV/loqua-react#readme",
+  "homepage": "https://github.com/generic-translation/generic-translation-react#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/JacobFV/loqua-react.git"
+    "url": "git+https://github.com/generic-translation/generic-translation-react.git"
   },
   "bugs": {
-    "url": "https://github.com/JacobFV/loqua-react/issues"
+    "url": "https://github.com/generic-translation/generic-translation-react/issues"
   },
   "publishConfig": {
     "access": "public"
@@ -108,7 +108,7 @@
     "prepublishOnly": "pnpm build && pnpm test"
   },
   "dependencies": {
-    "@loqua/core": "^0.1.0"
+    "@generic-translation/core": "^0.1.0"
   },
   "peerDependencies": {
     "next": ">=14",
@@ -143,6 +143,6 @@
     "react",
     "nextjs",
     "icu",
-    "loqua"
+    "generic-translation"
   ]
 }

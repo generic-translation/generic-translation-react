@@ -5,15 +5,15 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
   Branch,
   LocaleSelector,
-  LoquaProvider,
+  GenericTranslationProvider,
   Num,
   Plural,
   T,
   Var,
   useDictionary,
-  useLoqua,
-} from "@loqua/react";
-import * as server from "@loqua/react/server";
+  useGenericTranslation,
+} from "@generic-translation/react";
+import * as server from "@generic-translation/react/server";
 import { h, translations } from "./helpers";
 
 const content = (name: string, count: number) => (
@@ -35,7 +35,7 @@ const fr = {
 const expectedFr = `Bonjour <b>Ada</b>, vous avez ${new Intl.NumberFormat("fr").format(1234)} messages en tant qu&#x27;administrateur.`;
 
 function Page() {
-  const t = useLoqua();
+  const t = useGenericTranslation();
   const d = useDictionary();
   return (
     <main>
@@ -47,9 +47,9 @@ function Page() {
   );
 }
 const app = (locale: string, map?: Record<string, string>) => (
-  <LoquaProvider locale={locale} defaultLocale="en" locales={["fr"]} translations={map} dictionary={{ home: "Home" }}>
+  <GenericTranslationProvider locale={locale} defaultLocale="en" locales={["fr"]} translations={map} dictionary={{ home: "Home" }}>
     <Page />
-  </LoquaProvider>
+  </GenericTranslationProvider>
 );
 
 describe("client components under react-dom/server", () => {
@@ -68,7 +68,7 @@ describe("client components under react-dom/server", () => {
   });
 
   it("hydrates without a mismatch when locale + translations are supplied", async () => {
-    document.cookie = "loqua-locale=en; path=/"; // a conflicting saved preference must not matter
+    document.cookie = "generic-translation-locale=en; path=/"; // a conflicting saved preference must not matter
     const error = vi.spyOn(console, "error").mockImplementation(() => {});
     const container = document.createElement("div");
     document.body.appendChild(container);
@@ -85,11 +85,11 @@ describe("client components under react-dom/server", () => {
     expect(container.textContent).toContain("Bonjour Ada");
     await act(async () => root.unmount());
     container.remove();
-    document.cookie = "loqua-locale=; path=/; max-age=0";
+    document.cookie = "generic-translation-locale=; path=/; max-age=0";
   });
 });
 
-describe("@loqua/react/server", () => {
+describe("@generic-translation/react/server", () => {
   const S = server;
   const serverContent = (name: string, count: number) => (
     <>
@@ -100,12 +100,12 @@ describe("@loqua/react/server", () => {
   );
 
   beforeEach(() => {
-    server.configureLoqua({
+    server.configureGenericTranslation({
       defaultLocale: "en",
       locales: ["fr", "es"],
       projectId: "prj_demo",
       baseUrl: "https://api.test",
-      apiKey: "lq-api-server",
+      apiKey: "gt-api-server",
       dictionary: { home: "Home" },
       loadTranslations: async (locale) => (locale === "fr" ? fr : {}),
       cacheTtlMs: 0,
@@ -140,14 +140,14 @@ describe("@loqua/react/server", () => {
     expect(server.getRequestLocale()).toBe("fr");
   });
 
-  it("getLoqua / getDictionary", async () => {
+  it("getGenericTranslation / getDictionary", async () => {
     server.setRequestLocale("fr");
-    const t = await server.getLoqua();
+    const t = await server.getGenericTranslation();
     const d = await server.getDictionary();
     expect(t("Signed in as {name}", { name: "Ada" })).toBe("Connecté en tant que Ada");
     expect(t("Not translated {n, number}", { n: 1000 })).toBe("Not translated 1,000");
     expect(d("home")).toBe("Accueil");
-    expect((await server.getLoqua("en"))("Signed in as {name}", { name: "Ada" })).toBe("Signed in as Ada");
+    expect((await server.getGenericTranslation("en"))("Signed in as {name}", { name: "Ada" })).toBe("Signed in as Ada");
   });
 
   it("standalone server formatting components use the request locale", () => {
@@ -183,7 +183,7 @@ describe("@loqua/react/server", () => {
       expect(fetchMock).toHaveBeenCalledTimes(1);
       const [url, init] = fetchMock.mock.calls[0]!;
       expect(String(url)).toBe("https://api.test/v1/projects/prj_demo/translate");
-      expect(JSON.stringify(init?.headers)).toContain("lq-api-server");
+      expect(JSON.stringify(init?.headers)).toContain("gt-api-server");
     });
 
     it("tx prefers published translations and skips the default locale", async () => {

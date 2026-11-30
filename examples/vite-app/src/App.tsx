@@ -11,13 +11,13 @@ import {
   useDictionary,
   useLocale,
   useLocaleProperties,
-  useLoqua,
-} from "@loqua/react";
+  useGenericTranslation,
+} from "@generic-translation/react";
 
 const deployedAt = new Date(Date.UTC(2026, 2, 14, 9, 30));
 
 export function App() {
-  const t = useLoqua();
+  const t = useGenericTranslation();
   const d = useDictionary();
   const locale = useLocale();
   const { nativeName } = useLocaleProperties();
@@ -48,7 +48,7 @@ export function App() {
         <p>
           <T>
             Welcome back, <strong><Var name="user">{user}</Var></strong>! Read the{" "}
-            <a href="https://loqua-web.jacobfv123.workers.dev">docs</a> to get started.
+            <a href="https://generic-translation.pages.dev">docs</a> to get started.
           </T>
         </p>
 

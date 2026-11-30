@@ -1,42 +1,42 @@
-# @loqua/react
+# @generic-translation/react
 
-> **Not on npm yet.** The `@loqua/*` packages are built and verified for publishing but have not been published to the npm registry yet, so the `npm install` / `npx @loqua/cli` commands below will not work until they are. The command-line tool is the `@loqua/cli` package (the unscoped name `loqua` is taken on npm by an unrelated project); once installed it provides a `loqua` binary. Until release, clone [JacobFV/loqua](https://github.com/JacobFV/loqua) with `--recurse-submodules`, run `pnpm run bootstrap`, and link the packages (for example `pnpm add link:/path/to/loqua/packages/react`) or run the CLI with `node /path/to/loqua/packages/cli/dist/cli.js`.
+> **Not on npm yet.** The `@generic-translation/*` packages are built and verified for publishing but have not been published to the npm registry yet, so the `npm install` / `npx @generic-translation/cli` commands below will not work until they are. The command-line tool is the `@generic-translation/cli` package (the unscoped name `generic-translation` is taken on npm by an unrelated project); once installed it provides a `generic-translation` binary. Until release, clone [generic-translation/generic-translation](https://github.com/generic-translation/generic-translation) with `--recurse-submodules`, run `pnpm run bootstrap`, and link the packages (for example `pnpm add link:/path/to/generic-translation/packages/react`) or run the CLI with `node /path/to/generic-translation/packages/cli/dist/cli.js`.
 
-React and Next.js bindings for [Loqua](https://loqua-web.jacobfv123.workers.dev): translate JSX
-with `<T>`, ICU strings with `useLoqua()`, dictionary entries with `useDictionary()`, and format
+React and Next.js bindings for [Generic Translation](https://generic-translation.pages.dev): translate JSX
+with `<T>`, ICU strings with `useGenericTranslation()`, dictionary entries with `useDictionary()`, and format
 numbers, currencies and dates in the visitor's locale.
 
 ```bash
-pnpm add @loqua/react @loqua/core
+pnpm add @generic-translation/react @generic-translation/core
 ```
 
 Peer dependencies: `react >= 18` (and `react-dom`), optionally `next >= 14`.
 
 | Entry point                    | Use it in                                                                 |
 |--------------------------------|---------------------------------------------------------------------------|
-| `@loqua/react`                 | Client components / any React app (Vite, CRA, Remix, Next client comps)    |
-| `@loqua/react/server`          | React Server Components and other server code (framework-agnostic)         |
-| `@loqua/react/next`            | Next.js App Router: everything from `/server` plus Next integration        |
-| `@loqua/react/next/config`     | `next.config.*` only (`withLoqua`) — no React imports                      |
-| `@loqua/react/next/middleware` | `middleware.ts` only (`createLoquaMiddleware`) — edge-safe                 |
+| `@generic-translation/react`                 | Client components / any React app (Vite, CRA, Remix, Next client comps)    |
+| `@generic-translation/react/server`          | React Server Components and other server code (framework-agnostic)         |
+| `@generic-translation/react/next`            | Next.js App Router: everything from `/server` plus Next integration        |
+| `@generic-translation/react/next/config`     | `next.config.*` only (`withGenericTranslation`) — no React imports                      |
+| `@generic-translation/react/next/middleware` | `middleware.ts` only (`createGenericTranslationMiddleware`) — edge-safe                 |
 
 ## Quick start (any React app)
 
 ```tsx
-import { LoquaProvider, T, Var, Num, Plural, LocaleSelector, useLoqua } from "@loqua/react";
+import { GenericTranslationProvider, T, Var, Num, Plural, LocaleSelector, useGenericTranslation } from "@generic-translation/react";
 
 createRoot(root).render(
-  <LoquaProvider
+  <GenericTranslationProvider
     defaultLocale="en"
     locales={["es", "fr", "ja"]}
-    loadTranslations={(locale) => fetch(`/_loqua/${locale}.json`).then((r) => r.json())}
+    loadTranslations={(locale) => fetch(`/_generic-translation/${locale}.json`).then((r) => r.json())}
   >
     <App />
-  </LoquaProvider>,
+  </GenericTranslationProvider>,
 );
 
 function App({ user, count }) {
-  const t = useLoqua();
+  const t = useGenericTranslation();
   return (
     <>
       <LocaleSelector />
@@ -52,20 +52,20 @@ function App({ user, count }) {
 }
 ```
 
-Run `npx @loqua/cli translate` (the Loqua CLI) to extract every `<T>`, `t("…")` and dictionary entry and to
-write `public/_loqua/{locale}.json`, or publish to the Loqua CDN and pass `projectId` instead of
+Run `npx @generic-translation/cli translate` (the Generic Translation CLI) to extract every `<T>`, `t("…")` and dictionary entry and to
+write `public/_generic-translation/{locale}.json`, or publish to the Generic Translation CDN and pass `projectId` instead of
 `loadTranslations`.
 
 ## Serialization
 
-This section is the normative description of how `<T>` children become a message. The Loqua CLI
+This section is the normative description of how `<T>` children become a message. The Generic Translation CLI
 derives the same `JsxNode` tree statically from source code, and both call `serializeJsx()` from
-`@loqua/core`, so runtime and build time produce byte-identical messages and hashes.
+`@generic-translation/core`, so runtime and build time produce byte-identical messages and hashes.
 
 ### Pipeline
 
 1. Map the children of `<T>` to a `JsxNode[]` (rules below).
-2. `const { message } = serializeJsx(nodes)` (from `@loqua/core`).
+2. `const { message } = serializeJsx(nodes)` (from `@generic-translation/core`).
 3. `hash = hashSourceSync({ source: message, context })` — `context` is the `context` prop of
    `<T>` (omitted when absent or `""`). `id` is never part of the hash. `dataFormat` is `"ICU"`.
 4. Look up `translations[hash]`. If missing, the active locale needs no translation (same
@@ -110,9 +110,9 @@ Details:
   is a branch, in the order written; each value is mapped like a Plural branch. `fallback` is
   the element's children when it has any, otherwise the `other` prop, otherwise `[]`. Spread
   attributes (`{...props}`) on `Branch`/`Plural` are an error for the CLI.
-- **Recognising Loqua components.** The CLI recognises `Var`, `Num`, `Currency`, `DateTime`,
-  `Plural`, `Branch` (and `T`) by their import from `@loqua/react`, `@loqua/react/server` or
-  `@loqua/react/next`, following local renames (`import { Var as V }`) and namespace imports
+- **Recognising Generic Translation components.** The CLI recognises `Var`, `Num`, `Currency`, `DateTime`,
+  `Plural`, `Branch` (and `T`) by their import from `@generic-translation/react`, `@generic-translation/react/server` or
+  `@generic-translation/react/next`, following local renames (`import { Var as V }`) and namespace imports
   (`<L.Var>`). The runtime recognises them by a static marker, whichever entry point they came from.
 - **Order.** Tag numbers (`<0>`, `<1>`, …) are assigned depth-first, parent before children, in
   *emission order*; auto names (`v0`, `v1`, …) share one counter in the same order. Emission order
@@ -142,7 +142,7 @@ Hi <0>{user}</0>, {n, plural, one {one <1>new</1> message} other {{v0, number} n
 
 ### Rendering
 
-The (translated or source) message is rendered with `renderMessage` from `@loqua/core`:
+The (translated or source) message is rendered with `renderMessage` from `@generic-translation/core`:
 
 - tag `<N>` → the N-th original element, `cloneElement`-ed with the translated children (an element
   that had no children keeps its own props/children);
@@ -156,18 +156,18 @@ The (translated or source) message is rendered with `renderMessage` from `@loqua
 Translators may reorder tags and variables freely; they must keep the same set of variable names
 and tag numbers (`messagesCompatible`), or the source is shown.
 
-## Client API (`@loqua/react`)
+## Client API (`@generic-translation/react`)
 
-### `<LoquaProvider>`
+### `<GenericTranslationProvider>`
 
 | Prop | Type | Description |
 |------|------|-------------|
-| `locale` | `string?` | Locale to render. Give it (with `translations`) when server-rendering so hydration matches. Without it the provider starts in `defaultLocale` and, after mount, switches to the saved (`loqua-locale` cookie, then `localStorage`) or browser language. |
+| `locale` | `string?` | Locale to render. Give it (with `translations`) when server-rendering so hydration matches. Without it the provider starts in `defaultLocale` and, after mount, switches to the saved (`generic-translation-locale` cookie, then `localStorage`) or browser language. |
 | `defaultLocale` | `string` | Locale your source is written in (default `"en"`). |
 | `locales` | `string[]` | Target locales (the default locale is added automatically). |
 | `translations` | `Record<hash, string>?` | Initial translation map for `locale`. |
 | `loadTranslations` | `(locale) => Promise<Record<string,string>>` | Loads a locale's map on switch. |
-| `projectId` / `baseUrl` | `string?` | Without `loadTranslations`, maps come from the Loqua CDN (`fetchCdn`). |
+| `projectId` / `baseUrl` | `string?` | Without `loadTranslations`, maps come from the Generic Translation CDN (`fetchCdn`). |
 | `devApiKey` | `string?` | **Development only.** Missing strings are batched (50 ms debounce, ≤ 50 per request) and translated on demand through `POST /v1/projects/:id/translate`. Ignored, with a loud console error, when `NODE_ENV === "production"`. |
 | `dictionary` | nested JSON | Source dictionary for `useDictionary()`. |
 | `onLocaleChange` | `(locale) => void` | Called after a switch is applied. |
@@ -175,7 +175,7 @@ and tag numbers (`messagesCompatible`), or the source is shown.
 | `updateHtmlAttributes` | `boolean` | Keep `<html lang dir>` in sync (default `true`). |
 | `localeNavigation` | `{ localePrefix }` | For URL-routed apps: switching sets the cookie and navigates to the localized URL. The Next.js provider sets it for you. |
 
-Switching (`setLocale`) persists the choice in the `loqua-locale` cookie and `localStorage`,
+Switching (`setLocale`) persists the choice in the `generic-translation-locale` cookie and `localStorage`,
 loads the new map first, then re-renders (no flash of source text).
 
 ### `<T context? id?>`
@@ -200,14 +200,14 @@ All formatting components work standalone too, formatting in the current locale.
 
 | Hook | Returns |
 |------|---------|
-| `useLoqua()` | `t(message, values?)` — `message` is an ICU string literal; `values.$context` disambiguates (part of the hash), `$id` is metadata. Falls back to the formatted source. |
+| `useGenericTranslation()` | `t(message, values?)` — `message` is an ICU string literal; `values.$context` disambiguates (part of the hash), `$id` is metadata. Falls back to the formatted source. |
 | `useDictionary()` | `d(id, values?)` — `id` is a dot path into the provider's dictionary. Leaves are `"message"` or `["message", { "context": "…" }]`. Unknown ids return the id. |
 | `useLocale()` | Current locale. |
 | `useSetLocale()` | `(locale) => Promise<void>`. |
 | `useLocales()` | All locales, default first. |
 | `useLocaleProperties(locale?)` | `LocaleProperties` from core (names in the current locale). |
 | `useLocaleDirection(locale?)` | `"ltr"` / `"rtl"`. |
-| `useLoquaContext()` | Raw context (`locale`, `translations`, `isLoading`, …). |
+| `useGenericTranslationContext()` | Raw context (`locale`, `translations`, `isLoading`, …). |
 
 ### `<LocaleSelector>`
 
@@ -219,10 +219,10 @@ prefixes flags, `onChange(locale)` is called after a switch). All other `<select
 `serializeChildren(children, context?)` → `{ message, hash } | null` (handy for tests and for
 cross-checking the CLI), `localizePath(pathname, locale, { locales, defaultLocale, localePrefix })`.
 
-## Server API (`@loqua/react/server`)
+## Server API (`@generic-translation/react/server`)
 
 RSC-safe (no client hooks). Translation maps are loaded per locale from, in order:
-`configureLoqua({ loadTranslations })`, `public/_loqua/{locale}.json` (`translationsDir`,
+`configureGenericTranslation({ loadTranslations })`, `public/_generic-translation/{locale}.json` (`translationsDir`,
 relative to `process.cwd()` unless absolute), then the CDN when `projectId` is set. Loads are cached (60 s; 0 in development)
 and never throw.
 
@@ -230,41 +230,41 @@ and never throw.
 |--------|-------------|
 | `T` | `async` Server Component version of `<T>` (props `context`, `id`, `locale?`). |
 | `Var`, `Num`, `Currency`, `DateTime`, `RelativeTime`, `Plural`, `Branch` | Server implementations (same props). |
-| `getLoqua(locale?)` | `Promise<t>` — same `t()` as `useLoqua()`. |
-| `getDictionary(locale?)` | `Promise<d>`. Dictionary from `configureLoqua({ dictionary })` or the JSON file at `LOQUA_DICTIONARY_PATH`. |
+| `getGenericTranslation(locale?)` | `Promise<t>` — same `t()` as `useGenericTranslation()`. |
+| `getDictionary(locale?)` | `Promise<d>`. Dictionary from `configureGenericTranslation({ dictionary })` or the JSON file at `GENERIC_TRANSLATION_DICTIONARY_PATH`. |
 | `getLocale()` | Request locale: `setRequestLocale()` value → registered resolver (Next: middleware header, then cookie) → `defaultLocale`. |
 | `setRequestLocale(locale)` | Pin the locale for the current request (request-scoped via React `cache`). |
 | `getRequestLocale()` | Synchronous variant of `getLocale()` without the resolver. |
 | `getTranslations(locale?)` | The translation map. |
-| `tx(content, { locale?, context?, dataFormat?, values? })` | Runtime translation through the API with `LOQUA_API_KEY` (published map consulted first; cached; falls back to source). |
+| `tx(content, { locale?, context?, dataFormat?, values? })` | Runtime translation through the API with `GENERIC_TRANSLATION_API_KEY` (published map consulted first; cached; falls back to source). |
 | `Tx` | Like `<T>`, but translates missing messages on demand via the API while rendering. |
-| `configureLoqua(config)` | `projectId`, `apiKey`, `baseUrl`, `defaultLocale`, `locales`, `loadTranslations`, `translationsDir`, `dictionary`, `cacheTtlMs`. Unset values come from env: `LOQUA_PROJECT_ID`, `LOQUA_API_KEY`, `LOQUA_API_URL`, `LOQUA_DEFAULT_LOCALE`, `LOQUA_LOCALES` (and the `NEXT_PUBLIC_LOQUA_*` variables set by `withLoqua`). |
-| `getLoquaConfig()`, `loadDictionary()`, `registerLocaleResolver(fn)` | Lower-level helpers. |
+| `configureGenericTranslation(config)` | `projectId`, `apiKey`, `baseUrl`, `defaultLocale`, `locales`, `loadTranslations`, `translationsDir`, `dictionary`, `cacheTtlMs`. Unset values come from env: `GENERIC_TRANSLATION_PROJECT_ID`, `GENERIC_TRANSLATION_API_KEY`, `GENERIC_TRANSLATION_API_URL`, `GENERIC_TRANSLATION_DEFAULT_LOCALE`, `GENERIC_TRANSLATION_LOCALES` (and the `NEXT_PUBLIC_GENERIC_TRANSLATION_*` variables set by `withGenericTranslation`). |
+| `getGenericTranslationConfig()`, `loadDictionary()`, `registerLocaleResolver(fn)` | Lower-level helpers. |
 
-## Next.js (`@loqua/react/next`)
+## Next.js (`@generic-translation/react/next`)
 
 ```js
 // next.config.mjs
-import { withLoqua } from "@loqua/react/next/config";
-export default withLoqua({ reactStrictMode: true }, { localePrefix: "as-needed" });
+import { withGenericTranslation } from "@generic-translation/react/next/config";
+export default withGenericTranslation({ reactStrictMode: true }, { localePrefix: "as-needed" });
 ```
 
-`withLoqua(nextConfig, opts?)` reads `loqua.config.json` (or `opts.configPath`) and exposes
-`NEXT_PUBLIC_LOQUA_PROJECT_ID`, `NEXT_PUBLIC_LOQUA_DEFAULT_LOCALE`, `NEXT_PUBLIC_LOQUA_LOCALES`,
-`NEXT_PUBLIC_LOQUA_BASE_URL` and `NEXT_PUBLIC_LOQUA_LOCALE_PREFIX` via `env`. It sets
-`LOQUA_DICTIONARY_PATH` for the server process only. It **never** forwards `LOQUA_API_KEY`, and it
-throws if your own `env` would inline it (or any `lq-api-…` value). Options override the file:
+`withGenericTranslation(nextConfig, opts?)` reads `generic-translation.config.json` (or `opts.configPath`) and exposes
+`NEXT_PUBLIC_GENERIC_TRANSLATION_PROJECT_ID`, `NEXT_PUBLIC_GENERIC_TRANSLATION_DEFAULT_LOCALE`, `NEXT_PUBLIC_GENERIC_TRANSLATION_LOCALES`,
+`NEXT_PUBLIC_GENERIC_TRANSLATION_BASE_URL` and `NEXT_PUBLIC_GENERIC_TRANSLATION_LOCALE_PREFIX` via `env`. It sets
+`GENERIC_TRANSLATION_DICTIONARY_PATH` for the server process only. It **never** forwards `GENERIC_TRANSLATION_API_KEY`, and it
+throws if your own `env` would inline it (or any `gt-api-…` value). Options override the file:
 `projectId`, `baseUrl`, `defaultLocale`, `locales`, `dictionary`, `localePrefix`. Function configs
 are supported.
 
 ```ts
 // middleware.ts
-import { createLoquaMiddleware } from "@loqua/react/next/middleware";
-export default createLoquaMiddleware({ locales: ["es", "fr"], defaultLocale: "en", localePrefix: "as-needed" });
-export const config = { matcher: ["/((?!api|_next|_loqua|.*\\..*).*)"] };
+import { createGenericTranslationMiddleware } from "@generic-translation/react/next/middleware";
+export default createGenericTranslationMiddleware({ locales: ["es", "fr"], defaultLocale: "en", localePrefix: "as-needed" });
+export const config = { matcher: ["/((?!api|_next|_generic-translation|.*\\..*).*)"] };
 ```
 
-Locale resolution: URL prefix → `loqua-locale` cookie → `Accept-Language` → `defaultLocale`.
+Locale resolution: URL prefix → `generic-translation-locale` cookie → `Accept-Language` → `defaultLocale`.
 
 | `localePrefix` | `/about` | `/fr/about` | `/en/about` (default) |
 |---|---|---|---|
@@ -272,32 +272,32 @@ Locale resolution: URL prefix → `loqua-locale` cookie → `Accept-Language` �
 | `"as-needed"` (default) | detected ≠ default: redirect `/{detected}/about`; else rewrite to `/en/about` | serve | redirect `/about` |
 | `"never"` | rewrite to `/{detected}/about` | redirect `/about` (cookie set to `fr`) | redirect `/about` |
 
-The chosen locale is set in the `loqua-locale` cookie and forwarded as the `x-loqua-locale`
+The chosen locale is set in the `generic-translation-locale` cookie and forwarded as the `x-generic-translation-locale`
 request header. Options: `localeDetection` (default `true`), `localeSegment` (default `true`:
 rewrite to `/{locale}/…` for an `app/[locale]` segment; `false` only sets header/cookie),
 `ignore(pathname)`.
 
 ```tsx
 // app/[locale]/layout.tsx
-import { LoquaProvider, T, getLocale } from "@loqua/react/next";
+import { GenericTranslationProvider, T, getLocale } from "@generic-translation/react/next";
 
 export default async function Layout({ children, params }) {
   const { locale } = await params;
   return (
     <html lang={locale}>
       <body>
-        <LoquaProvider locale={locale}>{children}</LoquaProvider>
+        <GenericTranslationProvider locale={locale}>{children}</GenericTranslationProvider>
       </body>
     </html>
   );
 }
 ```
 
-`@loqua/react/next` exports everything from `@loqua/react/server`, plus `getLocale()` (middleware
-header → cookie → default), the server `LoquaProvider` (resolves the locale, loads the map from
-`public/_loqua/{locale}.json` or the CDN and the dictionary, and renders the client provider with
-`localeNavigation`), `LocaleSelector`, `withLoqua`, `loquaEnv`, `readLoquaConfig`,
-`createLoquaMiddleware`, `localizePath`. In client components keep importing from `@loqua/react`.
+`@generic-translation/react/next` exports everything from `@generic-translation/react/server`, plus `getLocale()` (middleware
+header → cookie → default), the server `GenericTranslationProvider` (resolves the locale, loads the map from
+`public/_generic-translation/{locale}.json` or the CDN and the dictionary, and renders the client provider with
+`localeNavigation`), `LocaleSelector`, `withGenericTranslation`, `genericTranslationEnv`, `readGenericTranslationConfig`,
+`createGenericTranslationMiddleware`, `localizePath`. In client components keep importing from `@generic-translation/react`.
 
 ## Fallbacks
 
@@ -309,7 +309,7 @@ header → cookie → default), the server `LoquaProvider` (resolves the locale,
 
 ## SSR and hydration
 
-Pass `locale` and `translations` to `LoquaProvider` on both server and client (the Next.js
+Pass `locale` and `translations` to `GenericTranslationProvider` on both server and client (the Next.js
 provider does this for you). Locale detection and `<html lang dir>` updates only happen in effects,
 so the server HTML and the first client render are identical.
 
@@ -322,4 +322,4 @@ pnpm example:build   # builds examples/vite-app
 
 ## License
 
-MIT © Loqua contributors
+MIT © Generic Translation contributors

@@ -1,19 +1,19 @@
-export { LoquaProvider } from "./provider";
-export type { LoquaProviderProps, TranslationMap } from "./provider";
+export { GenericTranslationProvider } from "./provider";
+export type { GenericTranslationProviderProps, TranslationMap } from "./provider";
 export { T, Var, Num, Currency, DateTime, RelativeTime, Plural, Branch, LocaleSelector } from "./components";
 export type { TProps, LocaleSelectorProps } from "./components";
 export {
-  useLoqua,
+  useGenericTranslation,
   useDictionary,
   useLocale,
   useSetLocale,
   useLocales,
   useLocaleProperties,
   useLocaleDirection,
-  useLoquaContext,
+  useGenericTranslationContext,
 } from "./hooks";
-export { LoquaContext } from "./context";
-export type { LoquaContextValue } from "./context";
+export { GenericTranslationContext } from "./context";
+export type { GenericTranslationContextValue } from "./context";
 export type {
   VarProps,
   NumProps,
@@ -32,7 +32,7 @@ export type {
 } from "./internal/translate";
 export { localizePath } from "./internal/routing";
 export type { LocalePrefix } from "./internal/routing";
-export type { LocaleProperties } from "@loqua/core";
+export type { LocaleProperties } from "@generic-translation/core";
 
 import type { ReactNode } from "react";
 import { serializeChildren as serializeInternal } from "./internal/translate";
